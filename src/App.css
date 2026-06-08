@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  overflow:hidden;
+}
+
+.app{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #0f172a
+  );
+}
+
+/* Floating background glow */
+
+.app::before{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#00d9ff;
+  filter:blur(120px);
+  top:10%;
+  left:10%;
+}
+
+.app::after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#7c3aed;
+  filter:blur(120px);
+  bottom:10%;
+  right:10%;
+}
+
+/* Card */
+
+.stopwatch-card{
+  width:650px;
+  padding:50px;
+
+  text-align:center;
+
+  background:rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,0.15);
+
+  border-radius:30px;
+
+  box-shadow:
+  0 8px 32px rgba(0,0,0,0.4);
+
+  z-index:10;
+}
+
+/* Heading */
+
+.title{
+  color:white;
+  font-size:2.5rem;
+  margin-bottom:35px;
+  letter-spacing:2px;
+}
+
+/* Timer */
+
+.time-display{
+  color:#fff;
+
+  font-size:4rem;
+  font-weight:700;
+ font-family: "Roboto Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing:2px;
+
+  padding:25px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,0.05);
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+  inset 0 0 20px rgba(255,255,255,0.05),
+  0 0 30px rgba(0,217,255,0.2);
+
+  margin-bottom:40px;
+}
+
+/* Buttons */
+
+.button-group{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+
+  padding:14px 35px;
+
+  font-size:1rem;
+  font-weight:600;
+
+  border-radius:50px;
+
+  transition:0.3s ease;
+}
+
+/* Start */
+
+.start-btn{
+  background:#00d084;
+  color:white;
+}
+
+.start-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 20px #00d084;
+}
+
+/* Pause */
+
+.pause-btn{
+  background:#f59e0b;
+  color:white;
+}
+
+.pause-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 20px #f59e0b;
+}
+
+/* Reset */
+
+.reset-btn{
+  background:#ef4444;
+  color:white;
+}
+
+.reset-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 20px #ef4444;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+  .stopwatch-card{
+    width:90%;
+    padding:30px;
+  }
+
+  .title{
+    font-size:2rem;
+  }
+
+  .time-display{
+    font-size:2rem;
+  }
+
+  button{
+    width:100%;
+  }
+
+  .button-group{
+    flex-direction:column;
+  }
+}
